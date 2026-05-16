@@ -1,0 +1,180 @@
+{
+  "info": {
+    "name": "Library Management System API",
+    "description": "Complete REST API collection for the Library Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080/api" },
+    { "key": "token",    "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (Email/Password)",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "const res = pm.response.json();",
+            "if (res.success && res.data) { pm.collectionVariables.set('token', res.data.accessToken); }"
+          ]}}],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "url": "{{base_url}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@library.com\",\n  \"password\": \"Admin@1234\"\n}", "options": { "raw": { "language": "json" }}}
+          }
+        },
+        {
+          "name": "Register New User",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "const res = pm.response.json();",
+            "if (res.success && res.data) { pm.collectionVariables.set('token', res.data.accessToken); }"
+          ]}}],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "url": "{{base_url}}/auth/register",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"test1234\"\n}", "options": { "raw": { "language": "json" }}}
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": { "method": "GET", "url": "{{base_url}}/auth/me" }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/auth/change-password",
+            "body": { "mode": "raw", "raw": "{\n  \"currentPassword\": \"Admin@1234\",\n  \"newPassword\": \"NewPass@5678\"\n}", "options": { "raw": { "language": "json" }}}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Get All Books",
+          "request": { "method": "GET", "url": { "raw": "{{base_url}}/books?page=0&size=10&sortBy=title&sortDir=asc", "query": [
+            { "key": "page", "value": "0" }, { "key": "size", "value": "10" },
+            { "key": "sortBy", "value": "title" }, { "key": "sortDir", "value": "asc" }
+          ]}}
+        },
+        {
+          "name": "Search Books",
+          "request": { "method": "GET", "url": { "raw": "{{base_url}}/books/search?search=clean&category=Programming&page=0&size=10", "query": [
+            { "key": "search", "value": "clean" }, { "key": "category", "value": "Programming" },
+            { "key": "page", "value": "0" }, { "key": "size", "value": "10" }
+          ]}}
+        },
+        {
+          "name": "Get Available Books",
+          "request": { "method": "GET", "url": "{{base_url}}/books/available?page=0&size=10" }
+        },
+        {
+          "name": "Get Book By ID",
+          "request": { "method": "GET", "url": "{{base_url}}/books/1" }
+        },
+        {
+          "name": "Get All Categories",
+          "request": { "method": "GET", "url": "{{base_url}}/books/categories" }
+        },
+        {
+          "name": "Create Book (Admin)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/books",
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"The Pragmatic Programmer\",\n  \"author\": \"David Thomas\",\n  \"isbn\": \"978-0135957059\",\n  \"category\": \"Programming\",\n  \"description\": \"Your journey to mastery\",\n  \"publisher\": \"Addison-Wesley\",\n  \"publishedDate\": \"2019-09-23\",\n  \"totalCopies\": 3,\n  \"price\": 49.95\n}", "options": { "raw": { "language": "json" }}}
+          }
+        },
+        {
+          "name": "Update Book (Admin)",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/books/1",
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Clean Code (Updated)\",\n  \"author\": \"Robert C. Martin\",\n  \"isbn\": \"978-0132350884\",\n  \"category\": \"Programming\",\n  \"totalCopies\": 5,\n  \"price\": 39.99\n}", "options": { "raw": { "language": "json" }}}
+          }
+        },
+        {
+          "name": "Delete Book (Admin)",
+          "request": { "method": "DELETE", "url": "{{base_url}}/books/1" }
+        }
+      ]
+    },
+    {
+      "name": "Issues",
+      "item": [
+        {
+          "name": "Issue a Book",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/issues",
+            "body": { "mode": "raw", "raw": "{\n  \"bookId\": 1,\n  \"dueDate\": \"2025-06-01\",\n  \"remarks\": \"Borrowing for studies\"\n}", "options": { "raw": { "language": "json" }}}
+          }
+        },
+        {
+          "name": "Return a Book",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/issues/1/return",
+            "body": { "mode": "raw", "raw": "{\n  \"remarks\": \"Returned in good condition\"\n}", "options": { "raw": { "language": "json" }}}
+          }
+        },
+        {
+          "name": "My Issued Books",
+          "request": { "method": "GET", "url": { "raw": "{{base_url}}/issues/my?page=0&size=10", "query": [
+            { "key": "page", "value": "0" }, { "key": "size", "value": "10" },
+            { "key": "status", "value": "", "disabled": true }
+          ]}}
+        },
+        {
+          "name": "My Issued Books (Filtered - ISSUED)",
+          "request": { "method": "GET", "url": "{{base_url}}/issues/my?status=ISSUED&page=0&size=10" }
+        },
+        {
+          "name": "All Issues (Admin)",
+          "request": { "method": "GET", "url": "{{base_url}}/issues?page=0&size=15" }
+        },
+        {
+          "name": "All Overdue Issues (Admin)",
+          "request": { "method": "GET", "url": "{{base_url}}/issues?status=OVERDUE&page=0&size=15" }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Admin Dashboard",
+          "request": { "method": "GET", "url": "{{base_url}}/admin/dashboard" }
+        },
+        {
+          "name": "Get All Users",
+          "request": { "method": "GET", "url": "{{base_url}}/admin/users?page=0&size=10" }
+        },
+        {
+          "name": "Search Users",
+          "request": { "method": "GET", "url": "{{base_url}}/admin/users?search=john&page=0&size=10" }
+        },
+        {
+          "name": "Promote User to Admin",
+          "request": { "method": "PUT", "url": "{{base_url}}/admin/users/2/role?role=ADMIN" }
+        },
+        {
+          "name": "Demote Admin to User",
+          "request": { "method": "PUT", "url": "{{base_url}}/admin/users/2/role?role=USER" }
+        },
+        {
+          "name": "Deactivate User",
+          "request": { "method": "DELETE", "url": "{{base_url}}/admin/users/3" }
+        }
+      ]
+    }
+  ]
+}

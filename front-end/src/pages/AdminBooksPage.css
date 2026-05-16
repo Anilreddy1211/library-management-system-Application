@@ -1,0 +1,9 @@
+.book-cat-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--clr-primary-bg);
+  color: var(--clr-primary);
+}

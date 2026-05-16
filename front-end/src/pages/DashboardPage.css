@@ -1,0 +1,156 @@
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.dashboard-greeting {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--clr-text);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.dashboard-section {}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* Issue list */
+.issue-list { display: flex; flex-direction: column; gap: 2px; }
+.issue-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+}
+.issue-item:hover { background: var(--clr-bg); }
+.issue-book-icon {
+  width: 36px; height: 36px;
+  background: var(--clr-primary-bg);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.issue-details { flex: 1; min-width: 0; }
+.issue-title {
+  font-weight: 500;
+  font-size: 0.875rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.issue-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--clr-text-3);
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+.meta-sep { opacity: 0.5; }
+.overdue-days { color: var(--clr-danger); font-weight: 600; }
+
+/* Overdue warning */
+.overdue-warning {
+  background: var(--clr-danger-bg) !important;
+  border-color: #F9BFBF !important;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+}
+.overdue-warning-icon { font-size: 2rem; flex-shrink: 0; }
+.overdue-warning h3 { font-size: 1rem; font-weight: 600; color: var(--clr-danger); margin-bottom: 6px; }
+.overdue-warning p { font-size: 0.875rem; color: var(--clr-text-2); line-height: 1.55; }
+
+/* Recently added books */
+.recent-books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+}
+.recent-book-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: transform var(--transition);
+}
+.recent-book-card:hover { transform: translateY(-3px); }
+.recent-book-cover {
+  height: 110px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.recent-book-cover img { width: 100%; height: 100%; object-fit: cover; }
+.recent-cover-initial {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.35);
+}
+.recent-book-info { display: flex; flex-direction: column; gap: 4px; }
+.recent-book-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+}
+.recent-book-author {
+  font-size: 0.75rem;
+  color: var(--clr-text-3);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .dashboard-header { flex-direction: column; align-items: flex-start; }
+}
+
+/* Guest dashboard banner */
+.guest-dashboard-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #FFF8EC 0%, #FFF3D6 100%);
+  border: 1.5px solid #F0C870;
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.guest-dash-icon { font-size: 2rem; flex-shrink: 0; }
+.guest-dash-title { font-weight: 700; font-size: 0.95rem; color: var(--clr-text); margin-bottom: 4px; }
+.guest-dash-sub { font-size: 0.85rem; color: var(--clr-text-2); line-height: 1.5; }
+.guest-dashboard-banner .btn { flex-shrink: 0; margin-left: auto; }
+@media (max-width: 600px) {
+  .guest-dashboard-banner { flex-direction: column; align-items: flex-start; }
+  .guest-dashboard-banner .btn { margin-left: 0; }
+}

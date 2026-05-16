@@ -1,0 +1,31 @@
+# Maven
+target/
+.mvn/
+!.mvn/wrapper/
+
+# Java
+*.class
+*.jar
+*.war
+
+# Environment Files
+.env
+*.env
+
+# Spring Boot Secret Files
+application.properties
+application-prod.properties
+src/main/resources/application.properties
+src/main/resources/.env
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
